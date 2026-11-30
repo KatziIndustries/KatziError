@@ -263,30 +263,37 @@ static void render(void)
     draw_text(wp, 24, 75, msg.text, 0x00FFFFFF, 2);
 
     if (msg.progressactive == false) {
-        size_t len = strlen(msg.button1) > strlen(msg.button2)
-                     ? strlen(msg.button1)
-                     : strlen(msg.button2);
 
-        //rect(wp, 115, 235, 130, 48, 0x00444455);
-        centerd_rect(wp, 180, 235, (int)len, 48, 0x00444455);
+        if (msg.buttoncount == 1) {
+            size_t len = strlen(msg.button1);
 
-        draw_button_text(wp, 115, 235, 130, 48,
-                         msg.button1, 0x00FFFFFF, 2);
+            centerd_rect(wp, 280, 235, (int)len, 48, 0x00444455);
 
-        if (msg.buttoncount > 1) {
-            // rect(wp, 315, 235, 130, 48, 0x003B82F6);
+            draw_button_text(wp, 215, 235, 130, 48,
+                             msg.button1, 0x00FFFFFF, 2);
+        } else {
+            size_t len = strlen(msg.button1) > strlen(msg.button2)
+                       ? strlen(msg.button1)
+                       : strlen(msg.button2);
+
+            centerd_rect(wp, 180, 235, (int)len, 48, 0x00444455);
+
+            draw_button_text(wp, 115, 235, 130, 48,
+                             msg.button1, 0x00FFFFFF, 2);
+
             centerd_rect(wp, 380, 235, (int)len, 48, 0x003B82F6);
             draw_button_text(wp, 315, 235, 130, 48,
                              msg.button2, 0x00FFFFFF, 2);
+        
         }
     } else {
         // msg.progress (float) 0.0 -> 1.0
-        float progress = msg.progress;
-        if (progress < 0.0f) progress = 0.0f;
-        if (progress > 1.0f) progress = 1.0f;
 
-        rect(wp, 20, 185, (W - 40), 48, 0x00444455);
+        float progress = msg.progress;
+
+        rect(wp, 20, 185, (W-40), 48, 0x00444455);
         rect(wp, 20, 185, (int)((W - 40) * progress), 48, 0x003B82F6);
+
     }
 }
 
