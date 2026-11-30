@@ -22,7 +22,7 @@ int main() {
 
         kerror_set_progress(progress);
 
-        if (r != 0) {
+        if (r == 1 || r == 2) {
             if (state == 0) {
                 kerror_set_title("JRB");
                 kerror_set_text("JRB");
@@ -32,6 +32,10 @@ int main() {
             }
 
             state++;
+        }
+
+        if (r == 3) {
+            running = 0;
         }
 
         if(state == 1){

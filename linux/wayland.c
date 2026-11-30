@@ -254,21 +254,27 @@ void render()
 
     if (msg.progressactive == false) {
 
-        size_t len = strlen(msg.button1) > strlen(msg.button2)
-                     ? strlen(msg.button1)
-                     : strlen(msg.button2);
+        if (msg.buttoncount == 1) {
+            size_t len = strlen(msg.button1);
 
-        //rect(wp, 115, 235, 130, 48, 0x00444455);
-        centerd_rect(wp, 180, 235, (int)len, 48, 0x00444455);
+            centerd_rect(wp, 280, 235, (int)len, 48, 0x00444455);
 
-        draw_button_text(wp, 115, 235, 130, 48,
-                         msg.button1, 0x00FFFFFF, 2);
+            draw_button_text(wp, 215, 235, 130, 48,
+                             msg.button1, 0x00FFFFFF, 2);
+        } else {
+            size_t len = strlen(msg.button1) > strlen(msg.button2)
+                       ? strlen(msg.button1)
+                       : strlen(msg.button2);
 
-        if (msg.buttoncount > 1) {
-            // rect(wp, 315, 235, 130, 48, 0x003B82F6);
+            centerd_rect(wp, 180, 235, (int)len, 48, 0x00444455);
+
+            draw_button_text(wp, 115, 235, 130, 48,
+                             msg.button1, 0x00FFFFFF, 2);
+
             centerd_rect(wp, 380, 235, (int)len, 48, 0x003B82F6);
             draw_button_text(wp, 315, 235, 130, 48,
                              msg.button2, 0x00FFFFFF, 2);
+        
         }
     } else {
         // msg.progress (float) 0.0 -> 1.0
@@ -344,8 +350,8 @@ static void toplevel_close(void *data,
                            struct xdg_toplevel *top)
 {
     Wayland *w = data;
-    w->result = 0;
-    w->running = 0;
+    w->result = 3;
+    w->running = 1;
 }
 
 static const struct xdg_toplevel_listener toplevel_listener = {
@@ -415,20 +421,33 @@ static void pointer_button(
     int x = w->mouse_x;
     int y = w->mouse_y;
 
-    // QUIT
-    if (x >= 115 && x < 245 &&
-        y >= 235 && y < 283) {
+    // Implement buttons
+    if (msg.progressactive == false) {
+        if (msg.buttoncount == 1) {
+            // Button
+            if (x >= 215 && x < 345 &&
+                y >= 235 && y < 283) {
 
-        w->result = 1;
-        return;
-    }
+                w->result = 1;
+                return;
+            }
+        } else {
+            // Button 1
+            if (x >= 80 && x < 280 &&
+                y >= 235 && y < 283) {
 
-    // OK
-    if (x >= 315 && x < 445 &&
-        y >= 235 && y < 283) {
+                w->result = 1;
+                return;
+            }
 
-        w->result = 2;
-        return;
+            // Button 2
+            if (x >= 280 && x < 480 &&
+                y >= 235 && y < 283) {
+
+                w->result = 2;
+                return;
+            }
+        }
     }
 }
 
